@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pentru tine ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #ffcce0; /* roz pal uniform */
+      overflow-x: hidden;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -70px;
+      font-size: 100px; 
+      animation: float 12s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-130vh); }
+    }
+
+    .container {
+      padding: 40px 20px;
+      max-width: 800px;
+      margin: auto;
+      display: none; /* ascundem tot conținutul până se apasă inimioara */
+    }
+
+    .quote {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .quote:hover {
+      transform: scale(1.05);
+    }
+
+    .quote img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    #loading {
+      display: none;
+      font-size: 24px;
+      margin-top: 20px;
+      color: black;
+    }
+
+    /* Slideshow */
+    #slideshow {
+      display: none;
+      max-width: 500px;
+      margin: 20px auto 0 auto;
+    }
+
+    .slide-container {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .slide-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide-container img.active {
+      opacity: 1;
+    }
+
+    .year-label {
+      margin-top: 8px;
+      font-size: 22px;
+      color: #000; /* text negru pentru vizibilitate */
+    }
+
+    #waitingText {
+      display: none;
+      font-size: 22px;
+      margin-top: 20px;
+      color: black;
+    }
+
+    #showLoveBtn {
+      display: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background-color: #ff6b81;
+      color: white;
+      animation: pulseBtn 1.5s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .love-message {
+      display: none;
+      font-size: 32px;
+      margin-top: 30px;
+      animation: grow 3s forwards;
+    }
+
+    @keyframes grow {
+      0% { transform: scale(1); opacity: 0; }
+      100% { transform: scale(3); opacity: 1; }
+    }
+
+    /* Inimioara mare inițială */
+    #startHeart {
+      font-size: 120px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: black;
+      flex-direction: column;
+      text-shadow: 2px 2px 4px #fff;
+    }
+
+    #startHeart span {
+      font-size: 32px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<!-- Inimioara mare inițială -->
+<div id="startHeart" onclick="showContent()">
+  ❤️
+  <span>Push the Button</span>
+</div>
+
+<div class="container">
+  <h1>For you, babylove 💖</h1>
+
+  <!-- Poza cu citatul -->
+  <div class="quote" onclick="startMemoryFlow()">
+    <img src="CITAT.jpg" alt="Citatul nostru" onerror="this.src='placeholder.jpg'; this.alt='Citatul nu s-a încărcat';" />
+    <p>(Apasă pe poză)</p>
+  </div>
+
+  <div id="loading">Loading memories... 0%</div>
+
+  <!-- Slideshow cu text dedesubt -->
+  <div id="slideshow">
+    <div class="slide-container">
+      <img src="POZA1.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">First Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA2.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Second Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA3.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Third Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA4.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Fourth Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA5.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Fifth Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA6.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Sixth Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA7.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Seventh Year</div>
+    </div>
+    <div class="slide-container">
+      <img src="POZA8.jpg" onerror="this.src='placeholder.jpg';" />
+      <div class="year-label">Eighth Year</div>
+    </div>
+  </div>
+
+  <div id="waitingText">Waiting to load more...</div>
+  <button id="showLoveBtn" onclick="showLove()">❤️ Apasă pentru surpriză ❤️</button>
+  <div class="love-message">Te iubesc ❤️</div>
+</div>
+
+<script>
+  const heartsContainer = document.querySelector('.hearts');
+  const hearts = ['❤️','💖','💕','💗'];
+
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.animationDuration = 5 + Math.random()*5 + 's';
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 15000);
+  }, 500);
+
+  // Functie pentru inimioara initiala
+  function showContent() {
+    document.getElementById('startHeart').style.display = 'none';
+    document.querySelector('.container').style.display = 'block';
+  }
+
+  function startMemoryFlow() {
+    document.querySelector('.quote').style.display = 'none';
+    const loading = document.getElementById('loading');
+    loading.style.display = 'block';
+
+    let percent = 0;
+    const loadingInterval = setInterval(() => {
+      percent += 5;
+      loading.textContent = `Loading memories... ${percent}%`;
+      if(percent >= 100) {
+        clearInterval(loadingInterval);
+        loading.style.display = 'none';
+        startSlideshow();
+      }
+    }, 100);
+  }
+
+  function startSlideshow() {
+    const slideshow = document.getElementById('slideshow');
+    slideshow.style.display = 'block';
+    const slides = slideshow.querySelectorAll('.slide-container');
+    let index = 0;
+
+    slides.forEach(s => s.querySelector('img').classList.remove('active'));
+    slides[index].querySelector('img').classList.add('active');
+
+    const interval = setInterval(() => {
+      slides[index].querySelector('img').classList.remove('active');
+      index++;
+      if(index >= slides.length) {
+        clearInterval(interval);
+        document.getElementById('waitingText').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('showLoveBtn').style.display = 'inline-block';
+        }, 1000);
+      } else {
+        slides[index].querySelector('img').classList.add('active');
+      }
+    }, 2000);
+  }
+
+  function showLove() {
+    document.getElementById('showLoveBtn').style.display = 'none';
+    document.getElementById('waitingText').style.display = 'none';
+    document.querySelector('.love-message').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
